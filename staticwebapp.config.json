@@ -1,16 +1,4 @@
 {
-  "routes": [
-    {
-      "route": "/api-overview.html",
-      "redirect": "/rest-api/overview.html",
-      "statusCode": 301
-    },
-    {
-      "route": "/api-reference.html",
-      "redirect": "/rest-api/reference.html",
-      "statusCode": 301
-    }
-  ],
   "globalHeaders": {
     "Cache-Control": "max-age=300",
     "Permissions-Policy": "geolocation=(), camera=(), display-capture=()",
