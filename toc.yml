@@ -1,8 +1,4 @@
 - name: Documentation
   href: onepayroll/
 - name: REST API
-  items:
-  - name: API Overview
-    href: rest-api/overview.md
-  - name: API Reference
-    href: rest-api/reference.md
+  href: rest-api/

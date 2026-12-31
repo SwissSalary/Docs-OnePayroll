@@ -3,8 +3,6 @@ title: API Overview
 description: Learn what you can do with the OnePayroll REST API and what you need to connect a partner app.
 sws.service: onepayroll
 sws.topic: overview
-_disableToc: true
-_disableNextArticle: true
 ---
 
 # OnePayroll REST API overview
