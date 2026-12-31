@@ -1,5 +1,5 @@
 ---
-title: OnePayroll REST API overview
+title: API Overview
 description: Learn about the OnePayroll REST API and how to connect a partner app using OAuth 2.0.
 author: V8-Luky
 sws.service: onepayroll
@@ -7,7 +7,7 @@ sws.topic: overview
 sws.date: 12/31/2026
 ---
 
-# OnePayroll REST API overview
+# API Overview
 
 OnePayroll runs in Microsoft Dynamics 365 Business Central. Its REST API lets HR, time tracking, and reporting apps exchange payroll data with OnePayroll, while OAuth 2.0 controls what those apps can access. Use this overview to understand how the connection works, then open the [API Reference](reference.md) to find the endpoints your integration needs.
 

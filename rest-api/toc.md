@@ -1,2 +1,2 @@
-# [OnePayroll REST API overview](overview.md)
+# [API Overview](overview.md)
 # [API Reference](reference.md)
