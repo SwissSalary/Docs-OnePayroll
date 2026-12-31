@@ -47,7 +47,7 @@ Never edit the `main` branch directly. Always create a branch for your work.
 
 Open the repository folder in VS Code (`Ctrl+Shift+A` in GitHub Desktop, or **Repository > Open in Visual Studio Code**).
 
-All documentation articles are in the `onepayroll/` folder. Edit the `.md` files as needed (see [Markdown reference](#markdown-reference) and [DocFX conventions](#docfx-conventions) below).
+Product articles are in `onepayroll/`, and REST API docs are in `rest-api/`. Edit the `.md` files as needed (see [Markdown reference](#markdown-reference) and [DocFX conventions](#docfx-conventions) below).
 
 ### Step 3: Commit your changes
 
