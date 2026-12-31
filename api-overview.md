@@ -1,6 +1,6 @@
 ---
 title: API Overview
-description: Connect a partner application to the OnePayroll REST API in Business Central using OAuth 2.0.
+description: Learn what you can do with the OnePayroll REST API and what you need to connect a partner app.
 sws.service: onepayroll
 sws.topic: overview
 _disableToc: true
@@ -9,22 +9,80 @@ _disableNextArticle: true
 
 # OnePayroll REST API overview
 
-Connect HR, time tracking, or reporting applications directly to OnePayroll in Microsoft Dynamics 365 Business Central. Use the REST API to automate data exchange instead of moving files, and OAuth 2.0 to give each integration only the access it needs.
+The OnePayroll REST API lets your HR, time tracking, or reporting app exchange data directly with OnePayroll in Microsoft Dynamics 365 Business Central. For example, a reporting app can pull payroll data on a schedule instead of asking someone to export a file each time.
 
-## REST API and OAuth 2.0
+## What the API does
 
-A REST API exposes resources over HTTP. For example, use `GET` to read data or `PATCH` to update it where the endpoint supports updates. See [REST APIs in Business Central](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/webservices/api-overview).
+A REST API gives apps a standard way to request or send data over the web. What an app can do depends on the endpoint it calls: some endpoints let it read data, while others also let it create or update records. The [API Reference](api-reference.md) lists the available endpoints and what each one supports. For more background, see [REST APIs in Business Central](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/webservices/api-overview).
 
-OAuth 2.0 lets an application access protected resources using a short-lived token rather than a user's password. For unattended integrations, use the client credentials flow: Microsoft Entra ID issues the token to the application, and Business Central enforces the application's permissions. See [What is OAuth?](https://www.microsoft.com/en-us/security/business/security-101/what-is-oauth).
+## How apps get access
 
-## Connect a partner application
+OAuth 2.0 lets an approved app connect without using anyone's Business Central password. When the app runs on its own, it asks Microsoft Entra ID for a short-lived access token and sends that token with each API request. Business Central checks the token and allows only the operations the app has permission to perform. See [Microsoft's introduction to OAuth](https://www.microsoft.com/en-us/security/business/security-101/what-is-oauth).
 
-![The partner application requests a token from Microsoft Entra ID, then uses it to call the OnePayroll REST API in Business Central. Business Central returns the response to the application.](images/onepayroll-api-architecture.svg)
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 324" width="720" height="324" style="max-width: 100%; height: auto;" role="img" aria-labelledby="api-flow-title" aria-describedby="api-flow-description">
+  <title id="api-flow-title">How a partner app connects to OnePayroll</title>
+  <desc id="api-flow-description">The partner app requests an access token from Microsoft Entra ID, then sends it with a request to OnePayroll in Business Central. The API returns a response to the app.</desc>
+  <defs>
+    <marker id="api-flow-request-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#db0000"/>
+    </marker>
+    <marker id="api-flow-response-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#5c6468"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="322" rx="15" fill="#f6f7f8" stroke="#ddd"/>
+  <path d="M25 24v21" stroke="#db0000" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#c6cbce">
+    <rect x="24" y="119" width="190" height="96" rx="10"/>
+    <rect x="485" y="62" width="211" height="88" rx="10"/>
+    <rect x="485" y="173" width="211" height="127" rx="10" stroke="#db0000"/>
+  </g>
+  <g fill="none" stroke-width="2">
+    <g stroke="#db0000" marker-end="url(#api-flow-request-arrow)">
+      <path d="M214 137h22q8 0 8-8V99q0-8 8-8h231"/>
+      <path d="M214 177h42q8 0 8 8v22q0 8 8 8h211"/>
+    </g>
+    <g stroke="#5c6468" stroke-dasharray="5 4" marker-end="url(#api-flow-response-arrow)">
+      <path d="M485 128H276q-8 0-8 8v15q0 8-8 8h-44"/>
+      <path d="M485 250H248q-8 0-8-8v-32q0-8-8-8h-16"/>
+    </g>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#0b1215">
+    <g font-weight="700">
+      <text x="36" y="41" font-size="22">How the connection works</text>
+      <g font-size="18">
+        <text x="40" y="160">Partner app</text>
+        <text x="503" y="100">Microsoft Entra ID</text>
+        <text x="503" y="247">OnePayroll REST API</text>
+      </g>
+    </g>
+    <g font-size="16" fill="#444">
+      <text x="40" y="185">HR, time, reporting</text>
+      <text x="503" y="125">Issues access tokens</text>
+      <text x="503" y="274">Business Central</text>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="600">
+      <text x="369" y="81">1. Request a token</text>
+      <text x="369" y="118">2. Receive the token</text>
+      <text x="369" y="205">3. Send request with token</text>
+      <text x="369" y="240">4. Receive the response</text>
+    </g>
+  </g>
+  <!-- Compact OnePayroll mark from logo.svg. -->
+  <svg x="503" y="189" width="36" height="38" viewBox="155.95 0 70.27 75.11" aria-hidden="true">
+    <path fill="#0b1215" d="M185.17,50.87v24.24h-18.43v-25.65c.63-6.73,4.86-12.8,11.07-15.5,6.83-2.97,16.45-.9,23.88-1.52,6.46-.54,9.08-8.47,3.98-12.45-.78-.61-2.69-1.5-3.65-1.5h-13.2V.06c6.96.32,14.27-.93,20.96,1.37,7.4,2.55,13.7,9.1,15.94,16.6,4.72,15.81-6.32,31.48-22.54,32.84h-18.02Z"/>
+    <path fill="#db0000" d="M185.34.06v28.64c-.6.47-1.6.19-2.39.27-5.46.57-10.69,3.38-14.3,7.45-.66.74-1.14,1.67-1.91,2.33v-19.84l-.25-.25h-10.54L166.58.06h18.76Z"/>
+  </svg>
+</svg>
+</div>
 
-1. Set up the Entra application and grant it the required permissions in Business Central. Follow Microsoft's [service-to-service setup guide](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/automation-apis-using-s2s-authentication).
-1. Request a token from Microsoft Entra ID using the scope `https://api.businesscentral.dynamics.com/.default`.
-1. Choose the endpoint and version in the [API Reference](api-reference.md). Build the URL with your Business Central tenant, environment, and company ID when required. Send the token in the `Authorization: Bearer <access_token>` header. See [API endpoint structure](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/webservices/api-endpoint-structure).
+## Before you connect
+
+1. **Decide what to share.** Agree on which payroll data the app needs and whether it should only read it or also make changes. Use the [API Reference](api-reference.md) to choose an endpoint and version.
+1. **Arrange access.** Work with your administrator to register the app in Microsoft Entra ID and give it only the permissions it needs in Business Central. Microsoft's [service-to-service setup guide](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/automation-apis-using-s2s-authentication) walks through setup and shows how to request and send the access token.
+1. **Start in a sandbox.** Confirm the Business Central tenant, environment, and company if the endpoint requires one. Try a read request first to check that the app can access the expected data. See Microsoft's [guide to building the API URL](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/webservices/api-endpoint-structure).
 
 ## OData and REST
 
-REST is an architectural style. [OData](https://www.odata.org/getting-started/basic-tutorial/) is a standard for working with data in REST APIs. They aren't alternatives: OnePayroll's REST endpoints can support OData query options such as `$filter` and `$select`. Start with the [API Reference](api-reference.md) to see which options the endpoint supports.
+REST describes how apps interact with the API. [OData](https://www.odata.org/getting-started/basic-tutorial/) defines conventions for asking for specific data. They work together: a OnePayroll REST endpoint may support `$filter` to narrow the results or `$select` to return only the fields your app needs. Check the endpoint in the [API Reference](api-reference.md) to see which options it supports.
