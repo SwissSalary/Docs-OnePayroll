@@ -7,6 +7,7 @@ Source repository for [learn.onepayroll.com](https://learn.onepayroll.com) — t
 ```
 onepayroll/          Documentation articles (Markdown)
   media/             Screenshots and images
+rest-api/            REST API overview, reference, and diagram
 templates/           Article templates (overview, setup, how-to)
   custom/            DocFX template overrides (CSS, JS)
 docfx.json           DocFX build configuration

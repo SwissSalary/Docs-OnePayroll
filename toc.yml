@@ -3,6 +3,6 @@
 - name: REST API
   items:
   - name: API Overview
-    href: api-overview.md
+    href: rest-api/overview.md
   - name: API Reference
-    href: api-reference.md
+    href: rest-api/reference.md
