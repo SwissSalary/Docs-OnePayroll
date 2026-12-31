@@ -1,8 +1,10 @@
 ---
-title: API Overview
-description: Learn what you can do with the OnePayroll REST API and what you need to connect a partner app.
+title: OnePayroll REST API overview
+description: Learn about the OnePayroll REST API and how to connect a partner app using OAuth 2.0.
+author: V8-Luky
 sws.service: onepayroll
 sws.topic: overview
+sws.date: 12/31/2026
 ---
 
 # OnePayroll REST API overview
