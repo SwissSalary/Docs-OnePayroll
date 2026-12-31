@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 324" width="720" height="324" role="img" aria-labelledby="title desc">
+  <title id="title">OnePayroll service-to-service connection</title>
+  <desc id="desc">A partner application requests an OAuth 2.0 access token from Microsoft Entra ID. It sends an HTTPS request with that token to the OnePayroll REST API in Business Central and receives a response.</desc>
+  <defs>
+    <marker id="request-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#db0000"/>
+    </marker>
+    <marker id="response-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#5c6468"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="322" rx="15" fill="#f6f7f8" stroke="#ddd"/>
+  <path d="M25 24v21" stroke="#db0000" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#c6cbce">
+    <rect x="24" y="119" width="190" height="96" rx="10"/>
+    <rect x="485" y="62" width="211" height="88" rx="10"/>
+    <rect x="485" y="173" width="211" height="127" rx="10" stroke="#db0000"/>
+  </g>
+  <g fill="none" stroke-width="2">
+    <g stroke="#db0000" marker-end="url(#request-arrow)">
+      <path d="M214 137h22q8 0 8-8V99q0-8 8-8h231"/>
+      <path d="M214 177h42q8 0 8 8v22q0 8 8 8h211"/>
+    </g>
+    <g stroke="#5c6468" stroke-dasharray="5 4" marker-end="url(#response-arrow)">
+      <path d="M485 128H276q-8 0-8 8v15q0 8-8 8h-44"/>
+      <path d="M485 250H248q-8 0-8-8v-32q0-8-8-8h-16"/>
+    </g>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#0b1215">
+    <g font-weight="700">
+      <text x="36" y="41" font-size="22">Service-to-service connection</text>
+      <g font-size="18">
+        <text x="40" y="160">Partner application</text>
+        <text x="503" y="100">Microsoft Entra ID</text>
+        <text x="503" y="247">OnePayroll REST API</text>
+      </g>
+    </g>
+    <g font-size="16" fill="#444">
+      <text x="40" y="185">HR, time, reporting</text>
+      <text x="503" y="125">OAuth 2.0 token issuer</text>
+      <text x="503" y="274">Business Central</text>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="600">
+      <text x="369" y="81">1. Request token</text>
+      <text x="369" y="118">2. Access token</text>
+      <text x="369" y="205">3. HTTPS + bearer token</text>
+      <text x="369" y="240">4. API response</text>
+    </g>
+  </g>
+  <!-- Compact OnePayroll mark from logo.svg. -->
+  <svg x="503" y="189" width="36" height="38" viewBox="155.95 0 70.27 75.11" aria-hidden="true">
+    <path fill="#0b1215" d="M185.17,50.87v24.24h-18.43v-25.65c.63-6.73,4.86-12.8,11.07-15.5,6.83-2.97,16.45-.9,23.88-1.52,6.46-.54,9.08-8.47,3.98-12.45-.78-.61-2.69-1.5-3.65-1.5h-13.2V.06c6.96.32,14.27-.93,20.96,1.37,7.4,2.55,13.7,9.1,15.94,16.6,4.72,15.81-6.32,31.48-22.54,32.84h-18.02Z"/>
+    <path fill="#db0000" d="M185.34.06v28.64c-.6.47-1.6.19-2.39.27-5.46.57-10.69,3.38-14.3,7.45-.66.74-1.14,1.67-1.91,2.33v-19.84l-.25-.25h-10.54L166.58.06h18.76Z"/>
+  </svg>
+</svg>
